@@ -2,7 +2,7 @@ name: mmk_formatter
 description: >-
   Format Myanmar Kyat (MMK) amounts, Yangon-timezone dates, and convert
   between Myanmar and Latin digits. Minimal, focused, intl-only.
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/scmwinlinaung/mmk_formatter
 
 environment:
