@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="mmk_formatter API docs, for the Dart programming language.">
+  <title>mmk_formatter - Dart API docs</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static-assets/github.css?v1">
+  <link rel="stylesheet" href="static-assets/styles.css?v1">
+  <link rel="icon" href="static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li class="self-crumb">mmk_formatter package</li>
+  </ol>
+  <div class="self-name">mmk_formatter</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div id="dartdoc-main-content" class="main-content">
+      
+<section class="desc markdown">
+  <h1 id="mmk_formatter">mmk_formatter</h1>
+<p>Format Myanmar Kyat (MMK) money, Yangon-timezone dates, and convert between
+Myanmar and Latin digits. Pure Dart, <code>intl</code> as the only dependency.</p>
+<p>Myanmar apps all end up rewriting the same rules by hand:</p>
+<ul>
+<li>APIs return BIGINT kyat columns as JSON strings.</li>
+<li>The kyat has no minor unit, so amounts are whole numbers.</li>
+<li>Prices must render with Latin digits on every device, never Myanmar-script digits.</li>
+<li>Wall-clock time is UTC+6:30 all year, no daylight saving.</li>
+</ul>
+<p><code>mmk_formatter</code> encodes those rules once, for POS apps, delivery apps, and admin clients.</p>
+<h2 id="install">Install</h2>
+<pre class="language-yaml"><code class="language-yaml">dependencies:
+  mmk_formatter: ^0.1.0
+</code></pre>
+<h2 id="usage">Usage</h2>
+<pre class="language-dart"><code class="language-dart">import 'package:mmk_formatter/mmk_formatter.dart';
+
+formatMmk(12000);            // Ks 12,000
+formatMmk('1500000');        // Ks 1,500,000  (BIGINT-as-string)
+formatMmk(null);             // Ks 0
+formatMmk(1500000.9);        // Ks 1,500,000  (decimals truncated)
+
+formatYangonDateTime('2026-12-17T08:00:00Z'); // 17/12/2026, 14:30
+formatYangonDateTime(null);                   // -
+
+toMyanmarDigits('Item 12');  // Item ၁၂
+toLatinDigits('Item ၁၂');    // Item 12
+</code></pre>
+<h2 id="api">API</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>formatMmk</code></td>
+<td><code>int</code>, <code>num</code>, <code>String</code>, or <code>null</code></td>
+<td><code>Ks 12,000</code></td>
+</tr>
+<tr>
+<td><code>formatYangonDateTime</code></td>
+<td>ISO-8601 <code>String</code>, <code>DateTime</code>, or <code>null</code></td>
+<td><code>17/12/2026, 14:30</code>, <code>-</code> if empty/invalid</td>
+</tr>
+<tr>
+<td><code>toMyanmarDigits</code></td>
+<td>any <code>Object</code></td>
+<td>digits replaced 0-9 → ၀-၉</td>
+</tr>
+<tr>
+<td><code>toLatinDigits</code></td>
+<td><code>String</code></td>
+<td>digits replaced ၀-၉ → 0-9</td>
+</tr>
+</tbody>
+</table>
+<h2 id="conventions">Conventions</h2>
+<ul>
+<li>Whole kyats: decimals are truncated.</li>
+<li>Symbol: plain <code>Ks </code> prefix, never a Unicode currency glyph, so any font renders it.</li>
+<li><code>formatMmk</code> never emits Myanmar-script digits; use <code>toMyanmarDigits</code> deliberately for non-price text.</li>
+</ul>
+<p>MIT</p>
+</section>
+
+
+      <section class="summary">
+          <h2>Libraries</h2>
+        <dl>
+          <dt id="mmk_formatter">
+  <span class="name"><a href="mmk_formatter/">mmk_formatter</a></span> 
+
+</dt>
+<dd>Myanmar formatting helpers: MMK money, Yangon timezone dates,
+and Myanmar/Latin digit conversion.
+</dd>
+
+        </dl>
+      </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li class="self-crumb">mmk_formatter package</li>
+</ol>
+
+    <h5 class="hidden-xs"><span class="package-name">mmk_formatter</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="mmk_formatter/">mmk_formatter</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div>
+</main>
+<footer>
+  <span class="no-break">
+    mmk_formatter
+      0.1.1
+  </span>
+  
+</footer>
+
+
+<script src="static-assets/highlight.pack.js?v1"></script>
+<script src="static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
